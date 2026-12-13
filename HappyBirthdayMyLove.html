@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, My Love 💗</title>
+<meta name="description" content="A private interactive birthday letter made just for you.">
+<meta name="theme-color" content="#f0446f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg1: #ffd3e1;
+  --bg2: #fff1ea;
+  --card: #fffaf7;
+  --ink: #4a1f31;
+  --muted: #a05b76;
+  --pink: #f0446f;
+  --pink-d: #b71d4d;
+  --soft: #ffc4d6;
+  --line: #f1cdb4;
+  --gold: #c98f4b;
+  --shadow: rgba(240, 68, 111, 0.45);
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg1: #2b1020;
+    --bg2: #3a1630;
+    --card: #40202f;
+    --ink: #ffe9f0;
+    --muted: #e6a9bf;
+    --soft: #6a2c46;
+    --line: #5a2a40;
+    --shadow: rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg1: #2b1020;
+  --bg2: #3a1630;
+  --card: #40202f;
+  --ink: #ffe9f0;
+  --muted: #e6a9bf;
+  --soft: #6a2c46;
+  --line: #5a2a40;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
+:root[data-pal="rose"] {
+  --bg1: #ffd3e1; --bg2: #fff1ea; --card: #fffaf7; --ink: #4a1f31;
+  --muted: #a05b76; --pink: #f0446f; --pink-d: #b71d4d; --soft: #ffc4d6; --line: #f1cdb4;
+}
+:root[data-pal="lav"] {
+  --bg1: #e4d9ff; --bg2: #fdf0ff; --card: #fbf8ff; --ink: #34224f;
+  --muted: #7d62a3; --pink: #9b5de5; --pink-d: #6f35b8; --soft: #d9c8f7; --line: #cdb8ee;
+}
+:root[data-pal="night"] {
+  --bg1: #140a24; --bg2: #2a1245; --card: #2f1a4a; --ink: #fde8f3;
+  --muted: #d8a8d8; --pink: #ff6fa5; --pink-d: #ff6fa5; --soft: #4a2a6e; --line: #5c3a85; --gold: #f0c27a;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 120, 160, 0.28), transparent 60%) fixed,
+    linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
+  background-color: var(--bg1);
+  color: var(--ink);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Floating hearts background */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.hearts span {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.45;
+  animation: rise linear infinite;
+  will-change: transform;
+}
+@keyframes rise {
+  to { transform: translateY(-115vh) rotate(25deg); }
+}
+
+/* Screens */
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 18px 40px;
+  animation: fadeIn 0.45s ease;
+}
+.screen.on { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.big {
+  font-size: 92px;
+  line-height: 1;
+  animation: bob 2.2s ease-in-out infinite;
+}
+@keyframes bob {
+  50% { transform: translateY(-12px) rotate(-4deg); }
+}
+
+h1, h2 {
+  font-family: 'Caveat', cursive, serif;
+  font-weight: 700;
+  margin: 0.2em 0;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(40px, 11vw, 64px);
+  color: var(--pink-d);
+}
+:root[data-theme="dark"] h1,
+:root[data-pal="night"] h1 { color: var(--pink); }
+
+.sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 32ch;
+  margin: 0.25em auto 1.4em;
+  line-height: 1.5;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  font-weight: 800;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+button:active { transform: scale(0.97); }
+
+.yes {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--pink-d);
+}
+.yes:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow: 0 3px 0 var(--pink-d);
+}
+
+.no {
+  background: var(--card);
+  color: var(--muted);
+  border: 2px solid var(--line);
+  transition: left 0.18s, top 0.18s;
+}
+.no.fly {
+  position: fixed;
+  z-index: 5;
+}
+
+.cap {
+  min-height: 1.6em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+/* Envelope */
+.ev {
+  position: relative;
+  width: 240px;
+  height: 160px;
+  margin: 24px auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 6px;
+  animation: bob 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 14px 18px rgba(183, 29, 77, 0.3));
+  cursor: pointer;
+}
+.ev i {
+  position: absolute;
+  display: block;
+  font-style: normal;
+}
+.ev .bk {
+  inset: 0;
+  background: linear-gradient(#ffe6d6, #ffd0bd);
+  border-radius: 6px;
+}
+.ev .lt {
+  left: 14px; right: 14px; top: 10px; bottom: 10px;
+  background: #fffaf7;
+  border-radius: 4px;
+  transition: transform 0.7s 0.4s;
+}
+.ev .fr {
+  inset: 0;
+  background: linear-gradient(#ffdcc9, #ffc7b0);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+  border-radius: 6px;
+}
+.ev .fl {
+  left: 0; right: 0; top: 0; height: 92px;
+  background: linear-gradient(#ffb8c9, #ff9db6);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.5s;
+  z-index: 3;
+}
+.ev .sl {
+  left: 50%; top: 70px;
+  width: 44px; height: 44px;
+  margin-left: -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff6b8e, #b71d4d);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  transition: opacity 0.3s;
+}
+.ev.open .fl { transform: rotateX(180deg); z-index: 1; }
+.ev.open .sl { opacity: 0; }
+.ev.open .lt { transform: translateY(-70px); }
+
+/* Menu */
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 440px;
+  width: 100%;
+}
+.menu button {
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  padding: 18px 10px;
+  font-size: 1.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  box-shadow: 0 10px 24px -12px var(--shadow);
+}
+.menu button:active { transform: scale(0.96); }
+.menu b {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.menu small {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.25;
+}
+.menu .wide { grid-column: 1 / -1; }
+
+/* Letter paper */
+#letter {
+  justify-content: flex-start;
+  padding-top: 36px;
+  padding-bottom: 80px;
+}
+.paper {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 24px;
+  max-width: 560px;
+  width: 100%;
+  padding: 36px 24px 40px;
+  text-align: left;
+  box-shadow:
+    0 0 0 7px var(--card),
+    0 0 0 8px var(--line),
+    0 24px 60px -16px var(--shadow);
+}
+.paper .tag {
+  font-family: 'Caveat', cursive, serif;
+  font-size: 1.45rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 4px;
+}
+.paper h2 {
+  font-size: clamp(36px, 9vw, 52px);
+  text-align: center;
+  color: var(--pink-d);
+  margin-bottom: 0.4em;
+}
+:root[data-theme="dark"] .paper h2,
+:root[data-pal="night"] .paper h2 { color: var(--pink); }
+
+.paper p.b {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin: 0 0 1.1em;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.paper p.b.in {
+  opacity: 1;
+  transform: none;
+}
+.paper p.b.quote {
+  font-family: 'Caveat', cursive, serif;
+  font-size: 1.7rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--pink-d);
+  margin: 1.3em 0;
+}
+:root[data-theme="dark"] .paper p.b.quote,
+:root[data-pal="night"] .paper p.b.quote { color: var(--pink); }
+
+.paper p.b.rule {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 0.55em;
+  margin: 1.3em 0;
+}
+.paper p.b.ps {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 1.3em;
+}
+.paper p.b.heart {
+  text-align: center;
+  font-size: 2.5rem;
+  line-height: 1;
+  margin: 0.4em 0 0;
+  animation: beat 1.5s ease-in-out infinite;
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+.sign {
+  font-family: 'Caveat', cursive, serif;
+  font-size: 1.85rem;
+  text-align: center;
+  color: var(--pink-d);
+  margin: 0.5em 0 0;
+}
+:root[data-theme="dark"] .sign,
+:root[data-pal="night"] .sign { color: var(--pink); }
+
+.lg .paper p.b:not(.quote):not(.heart) { font-size: 1.22rem; }
+
+.again {
+  margin-top: 28px;
+  background: var(--soft);
+  color: var(--ink);
+}
+
+/* Wish / candles */
+.cds {
+  display: flex;
+  gap: 28px;
+  margin: 30px 0 -12px;
+  position: relative;
+  z-index: 2;
+}
+.cd {
+  width: 16px;
+  height: 58px;
+  padding: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ffd1dc, #ff8fab);
+  position: relative;
+}
+.cd::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 12px;
+  height: 18px;
+  margin-left: -6px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(#fff6c8, #ffb43a);
+  box-shadow: 0 0 14px #ffb43a;
+  animation: fk 0.3s infinite alternate;
+}
+.cd::after {
+  content: '';
+  position: absolute;
+  inset: -34px -12px -6px;
+}
+.cd.off::before { display: none; }
+@keyframes fk {
+  to { transform: scale(1.15, 0.9) translateY(1px); }
+}
+.cake { font-size: 120px; line-height: 1; }
+
+/* Reasons */
+.rs {
+  min-height: 160px;
+  max-width: 360px;
+  width: 100%;
+  margin: 16px 0 20px;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Caveat', cursive, serif;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  box-shadow: 0 14px 34px -14px var(--shadow);
+}
+.rs small {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Open when */
+.ow {
+  max-width: 480px;
+  width: 100%;
+}
+.ow details {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 14px 18px;
+  text-align: left;
+  margin-bottom: 11px;
+  transition: box-shadow 0.2s;
+}
+.ow details[open] {
+  box-shadow: 0 8px 20px -10px var(--shadow);
+}
+.ow summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1.02rem;
+  list-style: none;
+}
+.ow summary::-webkit-details-marker { display: none; }
+.ow details p {
+  margin: 0.75em 0 0.15em;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* Apothecary */
+.chart {
+  max-width: 420px;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 18px 20px;
+  text-align: left;
+  box-shadow: 0 14px 34px -14px var(--shadow);
+  transform: rotate(-1deg);
+  margin-bottom: 18px;
+}
+.chart p {
+  margin: 0.45em 0;
+  line-height: 1.5;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 0.4em;
+}
+.chart p:last-child { border-bottom: 0; }
+
+/* Battle */
+.hpw {
+  max-width: 420px;
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  margin: 6px 0;
+}
+.hr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.84rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.hp {
+  flex: 1;
+  max-width: 55%;
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+.hp i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #37c871;
+  transition: width 0.45s, background 0.45s;
+}
+.hp i.m { background: #f5c542; }
+.hp i.l { background: #e5484d; }
+
+.bx {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  min-height: 90px;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.5;
+  max-width: 420px;
+  width: 100%;
+  margin: 12px 0;
+  white-space: pre-line;
+  font-size: 0.9rem;
+}
+
+.bm button {
+  font-size: 0.95rem;
+  padding: 13px 8px;
+  flex-direction: row;
+  justify-content: center;
+}
+
+/* Terminal / FILE 000 */
+.tm {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: #1a0b17;
+  color: #ff9fc0;
+  border: 1px solid var(--pink);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 420px;
+  width: 100%;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.ai {
+  font: inherit;
+  font-size: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: var(--card);
+  color: var(--ink);
+  width: min(300px, 82%);
+  margin: 14px 0 12px;
+  text-align: center;
+}
+.ai:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(240, 68, 111, 0.25);
+}
+
+/* Timeline */
+.timeline {
+  max-width: 440px;
+  width: 100%;
+  text-align: left;
+  margin: 10px 0 20px;
+}
+.tl-item {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 11px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.tl-item:active { transform: scale(0.98); }
+.tl-item.open {
+  box-shadow: 0 10px 24px -12px var(--shadow);
+}
+.tl-item .when {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--pink);
+  margin-bottom: 2px;
+}
+.tl-item .what {
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+.tl-item .extra {
+  display: none;
+  margin-top: 8px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.tl-item.open .extra { display: block; }
+
+/* Looking forward */
+.look {
+  max-width: 440px;
+  width: 100%;
+  text-align: left;
+}
+.look li {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  list-style: none;
+  font-weight: 600;
+  line-height: 1.45;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.look ul { padding: 0; margin: 0; }
+
+/* Future note */
+.future-note {
+  max-width: 480px;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 28px 22px;
+  text-align: left;
+  box-shadow: 0 16px 40px -16px var(--shadow);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.future-note .from {
+  font-family: 'Caveat', cursive, serif;
+  font-size: 1.5rem;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* Top bar */
+.bar {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 12px;
+  z-index: 8;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.bar button {
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+  border-radius: 50%;
+}
+.bar #aa {
+  width: auto;
+  padding: 0 10px;
+  font-size: 0.82rem;
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: 999px;
+  height: 28px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  transform: translate(-50%, 20px);
+  background: var(--ink);
+  color: var(--card);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.35s;
+  z-index: 20;
+  max-width: 88vw;
+  text-align: center;
+}
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Confetti */
+.conf {
+  position: fixed;
+  top: -30px;
+  z-index: 9;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(112vh) rotate(540deg); opacity: 0.9; }
+}
+
+/* Heart SVG */
+.hb {
+  width: 96px;
+  height: 88px;
+  animation: beat 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(183, 29, 77, 0.35));
+}
+
+/* Progress indicator */
+.progress {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  z-index: 7;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper p.b.heart, .hb, .ev, .cd::before, .big, .hearts span {
+    animation: none;
+  }
+  .paper p.b {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .screen { animation: none; }
+}
+
+/* Closing screen */
+.close-msg {
+  max-width: 380px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 12px auto 24px;
+}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<div class="bar">
+  <button data-p="rose" aria-label="Rose theme" style="background:#f0446f"></button>
+  <button data-p="lav" aria-label="Lavender theme" style="background:#9b5de5"></button>
+  <button data-p="night" aria-label="Night theme" style="background:#2a1245"></button>
+  <button id="aa" aria-label="Bigger text">Aa</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- LOCK -->
+<section class="screen sec on" id="lock">
+  <div class="big">🔒</div>
+  <h2>Birthday girl only</h2>
+  <p class="sub">What is life? (it’s a number)</p>
+  <input class="ai" id="li" autocomplete="off" spellcheck="false" placeholder="the number" inputmode="numeric">
+  <button class="yes" id="lb">Unlock 💗</button>
+  <p class="cap" id="lc" aria-live="polite"></p>
+</section>
+
+<!-- ASK -->
+<section class="screen" id="ask">
+  <svg class="hb" viewBox="0 0 32 29" aria-hidden="true">
+    <defs>
+      <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff8fab"/>
+        <stop offset="1" stop-color="#d9265c"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#hg)" d="M23.6,0 C20.2,0 17.2,1.6 16,4.4 C14.8,1.6 11.8,0 8.4,0 C3.8,0 0,3.7 0,8.4 C0,17.4 10.6,23.4 16,29 C21.4,23.4 32,17.4 32,8.4 C32,3.7 28.2,0 23.6,0 Z"/>
+  </svg>
+  <h1>Hi, my love</h1>
+  <p class="sub">I wrote you something from the heart.<br>Do you want to open it?</p>
+  <div class="row" id="row">
+    <button class="yes" id="yes">Yes 💗</button>
+    <button class="no" id="no">No</button>
+  </div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+</section>
+
+<!-- ENVELOPE -->
+<section class="screen" id="env">
+  <p class="sub">For my favorite person 🌹</p>
+  <button class="ev" id="envBtn" aria-label="Open the envelope">
+    <i class="bk"></i><i class="lt"></i><i class="fr"></i><i class="fl"></i><i class="sl">♥</i>
+  </button>
+  <p class="sub">Tap to open</p>
+</section>
+
+<!-- HUB / MENU -->
+<section class="screen sec" id="hub">
+  <h1>Happy Birthday, my love</h1>
+  <p class="sub">Pick what you’d like to open first<br><small>psst… secrets are hiding in here 👀</small></p>
+  <div class="menu">
+    <button data-go="letter">💌<b>My letter</b><small>the long one, sorry HAHA</small></button>
+    <button data-go="wish">🎂<b>Make a wish</b><small>blow out your candles</small></button>
+    <button data-go="why">🌹<b>Reasons i love you</b><small>there are way more</small></button>
+    <button data-go="when">💝<b>Open when…</b><small>for the days you need me</small></button>
+    <button data-go="rx">🍵<b>The Apothecary’s Note</b><small>doctor’s orders</small></button>
+    <button data-go="bt">🔴<b>A wild battle</b><small>pokémon style</small></button>
+    <button data-go="timeline">📅<b>Our timeline</b><small>little moments so far</small></button>
+    <button data-go="future">✨<b>Looking forward</b><small>things i want with you</small></button>
+    <button class="wide" data-go="arg">🔐<b>FILE 000</b><small>locked. password somewhere…</small></button>
+  </div>
+</section>
+
+<!-- WISH -->
+<section class="screen sec" id="wish">
+  <h2>Make a wish</h2>
+  <p class="sub">Close your eyes, think of something, then tap each candle to blow it out</p>
+  <div class="cds" id="cds"></div>
+  <div class="cake">🎂</div>
+  <p class="cap" id="wcap" aria-live="polite"></p>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- REASONS -->
+<section class="screen sec" id="why">
+  <h2>Reasons i love you</h2>
+  <div class="rs" id="rs" aria-live="polite"></div>
+  <button class="yes" id="nx">Next reason 💗</button>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- OPEN WHEN -->
+<section class="screen sec" id="when">
+  <h2>Open when…</h2>
+  <div class="ow">
+    <details>
+      <summary>💗 you miss me</summary>
+      <p>then close your eyes and picture me being annoying right next to you. i’m probably thinking of you too. i miss you every day, and every day that gets us closer to seeing each other is a good one.</p>
+    </details>
+    <details>
+      <summary>🌙 you can’t sleep</summary>
+      <p>go to sleep, my love. whatever you’re worrying about can wait until tomorrow, and tomorrow i’ll still be here. i’m proud of you for today. goodnight, sleep well.</p>
+    </details>
+    <details>
+      <summary>🥺 you’re having a bad day</summary>
+      <p>you’re allowed to have a bad day. you don’t have to explain it or fix it right now. just know i’m on your side, and that i think you’re wonderful even on your worst day.</p>
+    </details>
+    <details>
+      <summary>😄 you need a smile</summary>
+      <p>okay, here: you’re dating a goofball. HAHAHA that’s it, that’s the whole joke. now smile. 🤍</p>
+    </details>
+    <details>
+      <summary>🌧️ you feel overwhelmed</summary>
+      <p>you don’t have to carry everything at once. put one thing down. breathe. i’m not going anywhere. we can figure the rest out slowly.</p>
+    </details>
+    <details>
+      <summary>🫶 you just want to feel loved</summary>
+      <p>you already are. not because of anything you did today, not because you earned it — just because it’s you. that’s enough for me. it always has been.</p>
+    </details>
+  </div>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- APOTHECARY -->
+<section class="screen sec" id="rx">
+  <h2>The Apothecary’s Note 🍵</h2>
+  <div class="chart">
+    <p><b>Patient:</b> my love</p>
+    <p><b>Diagnosis:</b> chronic cuteness, severe case of being loved</p>
+    <p><b>Symptoms:</b> unreasonable smiling, laughing at texts alone, i-miss-you flare-ups</p>
+    <p><b>Prescription:</b> <span id="rxp"></span></p>
+    <p><b>Doctor’s note:</b> Maomao would call me hopeless. Jinshi would call me dramatic. both are correct.</p>
+    <p><b>Refills:</b> unlimited, forever</p>
+  </div>
+  <button class="yes" id="rxb">Another prescription 💊</button>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- BATTLE -->
+<section class="screen sec" id="bt">
+  <h2>A wild BOYFRIEND appeared!</h2>
+  <div class="hpw">
+    <div class="hr"><b>BOYFRIEND Lv.67</b><div class="hp"><i id="hpc"></i></div></div>
+    <div class="hr"><b id="mn">ZERAORA</b><div class="hp"><i id="hpm"></i></div></div>
+  </div>
+  <div class="bx" id="bx">What will you do?</div>
+  <div class="menu bm">
+    <span id="mv" style="display:contents"></span>
+    <button data-k="s">🔄 SWITCH</button>
+    <button data-k="b">🔴 BALL</button>
+    <button class="wide" data-k="r">🏃 RUN</button>
+  </div>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- TIMELINE (NEW) -->
+<section class="screen sec" id="timeline">
+  <h2>Our little timeline</h2>
+  <p class="sub">tap each one if you want the extra thought</p>
+  <div class="timeline" id="tl">
+    <div class="tl-item" data-id="1">
+      <div class="when">That Christmas</div>
+      <div class="what">Decorating + glitter on your face</div>
+      <div class="extra">I still think about that moment more than I admit. It was the first time it felt real in person. I teased you, you let me, and something quietly clicked.</div>
+    </div>
+    <div class="tl-item" data-id="2">
+      <div class="when">Around New Year</div>
+      <div class="what">We kept talking. In person.</div>
+      <div class="extra">I didn’t want those conversations to end. I’ve been wanting more moments like those ever since.</div>
+    </div>
+    <div class="tl-item" data-id="3">
+      <div class="when">Somewhere along the way</div>
+      <div class="what">You became my favorite part of the day</div>
+      <div class="extra">Even ordinary days started feeling softer. I catch myself smiling at my phone like an idiot because of you. Still happens.</div>
+    </div>
+    <div class="tl-item" data-id="4">
+      <div class="when">Right now</div>
+      <div class="what">Your birthday. This page. This letter.</div>
+      <div class="extra">I wanted you to have something you could keep and come back to. Not perfect, not polished — just real. From me to you.</div>
+    </div>
+    <div class="tl-item" data-id="5">
+      <div class="when">Someday</div>
+      <div class="what">Greeting you in person on your birthday</div>
+      <div class="extra">I’m still planning on being that person. Maybe even the one who gets to call you my wife by then… but don’t let that get to your head just yet. HAHAHA.</div>
+    </div>
+  </div>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- LOOKING FORWARD (NEW) -->
+<section class="screen sec" id="future">
+  <h2>Things I’m looking forward to</h2>
+  <p class="sub">not a checklist — just things I genuinely want with you</p>
+  <div class="look">
+    <ul>
+      <li>🎂 More birthdays. In person next time, if the universe cooperates.</li>
+      <li>📸 More pictures we’ll probably laugh at later.</li>
+      <li>🗣️ Conversations that go longer than we planned.</li>
+      <li>🤫 Inside jokes that make zero sense to anyone else.</li>
+      <li>🫶 Days where we do almost nothing and it still feels like something.</li>
+      <li>🍼 (okay maybe not this one yet) but growing together in general.</li>
+      <li>🥖 Paying off the churro debt. Properly.</li>
+      <li>💗 Just… more of you. In whatever form I can get.</li>
+    </ul>
+  </div>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- FILE 000 -->
+<section class="screen sec" id="arg">
+  <h2>FILE 000 🔐</h2>
+  <pre class="tm" id="tm"></pre>
+  <input class="ai" id="ai" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the password">
+  <button class="yes" id="ab">Unlock</button>
+  <p class="cap" id="ac" aria-live="polite"></p>
+  <button class="again" data-go="hub">Back to menu</button>
+</section>
+
+<!-- LETTER -->
+<section class="screen" id="letter">
+  <article class="paper">
+    <p class="tag">✦ a little letter for you ✦</p>
+    <h2>Happy Birthday, my loveee</h2>
+
+    <p class="b">HAPPY BIRTHDAYYYYY, MY LOVEEE!! I hope you have the best day today, because honestly, someone as special as you deserves a day that's just as lovely as you are. I wish I could be there beside you right now, stealing a little more of your time, giving you one of those tight hugs, and probably annoying you with birthday greetings until you tell me to stop. HAHAHA.</p>
+
+    <p class="b">But seriously, I hope you know how grateful i am that i get to be part of your life. Out of all the people i could've met, somehow i got lucky enough to meet you, and now you're the person i want to tell about the smallest things, the random things that happen during my day, and all the things that make me think, "i wish she was here to see this."</p>
+
+    <p class="b">i don’t think i ever told you this properly, but you make ordinary days feel softer. even when my day is a mess, hearing from you makes everything feel lighter, and i catch myself smiling at my phone like an idiot, HAHAHA. you have this way of making me feel calm and excited at the same time, and i still don’t know how you do it.</p>
+
+    <p class="b quote">somewhere along the way, you became my favorite part of every day.</p>
+
+    <p class="b">I love the memories we've made so far, from our random conversations and silly jokes to our hugs, little moments together, and those times when we do absolutely nothing special but somehow make it memorable anyway.</p>
+
+    <p class="b">sometimes i think about how scary it is to love someone this much, because now there’s a person whose smile can fix my whole day. but it’s the good kind of scary. the kind i’d choose again every single time. you make me want to be better, not because you ask me to, but because you make me feel like i can be.</p>
+
+    <p class="b rule">♡ ♡ ♡</p>
+
+    <p class="b">I know we haven't experienced everything yet, and that's one of the things i'm most excited about. I want more birthdays with you, more anniversaries, more pictures we'll probably laugh at later, more conversations that go on longer than we planned, more inside jokes that nobody else understands, and more days where we get to look at each other and think about how much we've grown. I want to keep learning the little things about you, keep finding new reasons to laugh with you, and keep making memories that we'll look back on years from now.</p>
+
+    <p class="b">i love the little things about you, the ones you probably don’t even notice you do. the way you talk when you’re excited, the way you get quiet when you’re tired, even the way you get stubborn when you’re sure you’re right (you’re not always right, but i’ll let you have that one, HAHAHA). those are the things i think about when i can’t sleep, and honestly, they’re the things i’d miss the most.</p>
+
+    <p class="b">And yes, i'm still planning on being the person who gets to greet you on your birthday in person someday, instead of sending you a whole paragraph from a distance. Maybe i'll even get to call you my wife by then, but don't let that get to your head just yet, HAHAHAHA.</p>
+
+    <p class="b">i also want you to know that i’m trying. to be better, to be more patient, to be someone you can lean on when the world gets heavy. and if there are days you feel like nobody notices how hard you try, i notice. i always do. i’m proud of you, even for the small things nobody claps for.</p>
+
+    <p class="b">Kidding aside, i really do hope that life gives you so many good things this year, that you get closer to your dreams, and that you always have reasons to be proud of yourself. Please don't be too hard on yourself, okay? I hope you see even a little of what i see in you, because you're someone worth appreciating, not just on your birthday but on ordinary days too.</p>
+
+    <p class="b">and if today feels too loud, or you wake up a little tired of everything, i hope you remember that you can rest with me. you don’t have to be strong all the time. you don’t have to be impressive or put together or have it all figured out. you’re already more than enough, exactly the way you are.</p>
+
+    <p class="b quote">i’d choose you in every version of this story.</p>
+
+    <p class="b rule">♡ ♡ ♡</p>
+
+    <p class="b">And if i could ask for one thing, it's that we keep choosing to understand each other, even when we're being stubborn, confusing, or just plain ridiculous. I don't expect us to be perfect, and i don't need every day to be some grand romantic moment. I'm happy with the simple things too, as long as i get to share them with you. I want to be there for your wins, listen to you when things get tiring, laugh at your jokes even when they're questionable, and remind you that you're loved without needing a special occasion.</p>
+
+    <p class="b">I hope we get to collect so many memories that one day we'll struggle to choose which ones are our favorites. Maybe we'll look back at this message and laugh at how dramatic i was being, or how i somehow managed to write this much while claiming i'm not expressive.</p>
+
+    <p class="b">if our story was a romance anime, this would be the episode where i finally stop acting cool and just say it. no misunderstandings, no love triangle, no third-act plot twist, just you and me, which is already my favorite ending. (also you’re my shiny pokémon, but that’s a different paragraph, HAHAHA)</p>
+
+    <p class="b">and i still think about the first time we actually talked in person, when we were decorating for christmas and i teased you by putting glitter on your face. HAHA. i think about that moment way more than i admit. then we kept talking in person around our first new year, and honestly i’ve been wanting more moments like those ever since.</p>
+
+    <p class="b">Anyway, i know this is kinda rushed, and yes, this is the thing i lowk forgot, HAHAHAHA. Yeh, i'm frickin tired rn and i'm trying my best to make this special for you, but let's not talk about me anymore since it's your day.</p>
+
+    <p class="b">and if some day we’re far apart and you miss me, read this again. pretend it’s me saying it right next to you, in my slightly too loud voice. because that’s the truth. i’m always rooting for you, always on your side, and always, always thinking of you.</p>
+
+    <p class="b">I just wanted to make sure you had something from me that you could keep and read whenever you feel like it. I might not always get the timing or the words exactly right, but i hope you never mistake that for a lack of love. You mean a lot to me, and i'm genuinely excited for all the moments we still haven't had yet.</p>
+
+    <p class="b">So enjoy your day, accept all the attention, eat something you really like, take plenty of pictures, and don't forget that somewhere there's a boy who is very proud to be your boyfriend and is already looking forward to celebrating with you again next year.</p>
+
+    <p class="b">HAPPY BIRTHDAY ONCE AGAIN, MY LOVEEE. Here's to the memories we've made, the ones we're making now, and all the little adventures still waiting for us. I love you so much, and i'm really glad it's you.</p>
+
+    <p class="sign">♡ with love, always ♡</p>
+    <p class="b heart" aria-hidden="true">💗</p>
+    <p class="b ps">P.S. i love you. yes, again. get used to it, HAHAHA.</p>
+  </article>
+  <button class="again" id="again">Read it again 🥹</button>
+  <button class="again" data-go="hub">Back to menu</button>
+  <button class="yes" id="toClose" style="margin-top:14px">I’m done reading… for now 🤍</button>
+</section>
+
+<!-- CLOSING -->
+<section class="screen" id="closing">
+  <div class="big" style="font-size:72px">💗</div>
+  <h1 style="font-size:clamp(32px,9vw,48px)">I love you.</h1>
+  <p class="close-msg">
+    That’s it. That’s the whole website.<br>
+    You can come back anytime.<br>
+    I’ll still mean every word.
+  </p>
+  <button class="yes" data-go="hub">Go back to the menu</button>
+  <button class="again" id="restart" style="margin-top:12px">Start from the beginning</button>
+</section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Floating hearts
+  var hs = ['💗', '💖', '💕', '🌹', '✨', '🤍', '💞'];
+  var box = $('hearts');
+  for (var i = 0; i < 18; i++) {
+    var s = document.createElement('span');
+    s.textContent = hs[i % hs.length];
+    s.style.left = (Math.random() * 96) + '%';
+    s.style.fontSize = (15 + Math.random() * 22) + 'px';
+    s.style.animationDuration = (9 + Math.random() * 11) + 's';
+    s.style.animationDelay = (-Math.random() * 14) + 's';
+    box.appendChild(s);
+  }
+
+  // Screen navigation
+  var screens = ['lock', 'ask', 'env', 'hub', 'letter', 'wish', 'why', 'when', 'rx', 'bt', 'arg', 'timeline', 'future', 'closing'];
+  function show(id) {
+    screens.forEach(function (k) {
+      var el = $(k);
+      if (el) el.classList.toggle('on', k === id);
+    });
+    window.scrollTo(0, 0);
+    updateProgress();
+  }
+
+  // Theme + text size
+  document.querySelectorAll('[data-p]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.documentElement.setAttribute('data-pal', b.getAttribute('data-p'));
+      try { localStorage.setItem('bd-pal', b.getAttribute('data-p')); } catch (e) {}
+    });
+  });
+  $('aa').addEventListener('click', function () {
+    document.body.classList.toggle('lg');
+  });
+  try {
+    var savedPal = localStorage.getItem('bd-pal');
+    if (savedPal) document.documentElement.setAttribute('data-pal', savedPal);
+  } catch (e) {}
+
+  // Lock screen
+  var lf = 0;
+  function lockTry() {
+    var v = $('li').value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (v === '67' || v === 'sixseven') {
+      show('ask');
+    } else {
+      lf++;
+      $('lc').textContent = lf > 1 ? 'not quite 🥺 hint: six… seven…' : 'not quite 🥺 try again';
+    }
+  }
+  $('lb').addEventListener('click', lockTry);
+  $('li').addEventListener('keydown', function (e) { if (e.key === 'Enter') lockTry(); });
+
+  // Yes / No
+  var msgs = [
+    'Are you sure? 🥺',
+    'Pleaseee 🥹',
+    'It took me a while to write 😭',
+    'You can’t catch me 😜',
+    'The Yes button looks lonely 💗',
+    'Last chance, my love 🥺'
+  ];
+  var tries = 0, gaveIn = false;
+  var yes = $('yes'), no = $('no'), cap = $('cap');
+
+  function dodge(e) {
+    if (gaveIn) return;
+    if (e && e.preventDefault) e.preventDefault();
+    tries++;
+    if (tries >= 8) {
+      gaveIn = true;
+      no.textContent = 'okay, yes 🙈';
+      no.classList.remove('fly');
+      no.style.left = no.style.top = '';
+      cap.textContent = 'I knew you’d come around 💗';
+      return;
+    }
+    cap.textContent = msgs[(tries - 1) % msgs.length];
+    yes.style.transform = 'scale(' + (1 + tries * 0.13) + ')';
+    yes.style.margin = (tries * 2) + 'px ' + (tries * 4) + 'px';
+    var w = no.offsetWidth || 80, h = no.offsetHeight || 48, pad = 14;
+    var x = pad + Math.random() * (window.innerWidth - w - pad * 2);
+    var y = pad + Math.random() * (window.innerHeight - h - pad * 2);
+    no.classList.add('fly');
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+  }
+  no.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') dodge(e); });
+  no.addEventListener('pointerdown', function (e) { if (!gaveIn) dodge(e); });
+  no.addEventListener('click', function (e) {
+    if (gaveIn) openEnv();
+    else e.preventDefault();
+  });
+  yes.addEventListener('click', openEnv);
+
+  function openEnv() { show('env'); }
+
+  // Envelope
+  $('envBtn').addEventListener('click', function () {
+    var b = $('envBtn');
+    b.classList.add('open');
+    setTimeout(function () {
+      show('hub');
+      b.classList.remove('open');
+      confetti();
+    }, reduce ? 0 : 1300);
+  });
+
+  // Confetti
+  function confetti() {
+    if (reduce) return;
+    var e = ['🎉', '💗', '🌹', '✨', '💖', '🎂', '💞', '🤍'];
+    for (var i = 0; i < 48; i++) {
+      (function (i) {
+        var c = document.createElement('div');
+        c.className = 'conf';
+        c.textContent = e[i % e.length];
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.fontSize = (15 + Math.random() * 18) + 'px';
+        c.style.animationDuration = (2.3 + Math.random() * 2.3) + 's';
+        c.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(c);
+        setTimeout(function () { c.remove(); }, 5500);
+      })(i);
+    }
+  }
+
+  // Navigation buttons
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-go');
+      show(t);
+      if (t === 'letter') { reveal(); confetti(); }
+      if (t === 'wish') candles();
+      if (t === 'arg') argInit();
+      if (t === 'rx') rxNew(0);
+      if (t === 'bt') btInit();
+    });
+  });
+
+  // Letter reveal (typewriter-ish)
+  var io = null;
+  function reveal() {
+    var ps = document.querySelectorAll('.paper p.b');
+    ps.forEach(function (p) {
+      clearInterval(p._id);
+      p.classList.remove('in');
+      if (p.classList.contains('heart') || p.classList.contains('rule')) return;
+      if (!p.getAttribute('data-t')) p.setAttribute('data-t', p.textContent);
+      var t = p.getAttribute('data-t');
+      p.innerHTML = '<span></span><span class="gh" style="visibility:hidden"></span>';
+      p.firstChild.textContent = reduce ? t : '';
+      p.lastChild.textContent = reduce ? '' : t;
+    });
+    if (io) io.disconnect();
+    if (!('IntersectionObserver' in window)) {
+      ps.forEach(function (p) { p.classList.add('in'); finish(p); });
+      return;
+    }
+    io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (x.isIntersecting) {
+          var p = x.target;
+          p.classList.add('in');
+          io.unobserve(p);
+          if (p.getAttribute('data-t') && !reduce) typeP(p);
+        }
+      });
+    }, { threshold: 0.12 });
+    ps.forEach(function (p) { io.observe(p); });
+  }
+  function typeP(p) {
+    var t = p.getAttribute('data-t'), i = 0;
+    var a = p.firstChild, g = p.lastChild;
+    clearInterval(p._id);
+    p._id = setInterval(function () {
+      i += 3;
+      if (i >= t.length) { i = t.length; clearInterval(p._id); }
+      a.textContent = t.slice(0, i);
+      g.textContent = t.slice(i);
+    }, 14);
+  }
+  function finish(p) {
+    var t = p.getAttribute('data-t');
+    if (!t) return;
+    clearInterval(p._id);
+    if (p.firstChild) p.firstChild.textContent = t;
+    if (p.lastChild) p.lastChild.textContent = '';
+  }
+  document.querySelector('.paper').addEventListener('click', function () {
+    document.querySelectorAll('.paper p.b').forEach(finish);
+  });
+  $('again').addEventListener('click', function () {
+    show('letter');
+    reveal();
+    confetti();
+  });
+  $('toClose').addEventListener('click', function () {
+    show('closing');
+    confetti();
+  });
+  $('restart').addEventListener('click', function () {
+    show('lock');
+    $('li').value = '';
+    $('lc').textContent = '';
+  });
+
+  // Candles
+  function candles() {
+    var c = $('cds'), left = 3;
+    c.innerHTML = '';
+    $('wcap').textContent = '';
+    for (var i = 0; i < 3; i++) {
+      var k = document.createElement('button');
+      k.className = 'cd';
+      k.setAttribute('aria-label', 'Blow out candle');
+      k.addEventListener('click', function () {
+        if (this.classList.contains('off')) return;
+        this.classList.add('off');
+        left--;
+        if (!left) {
+          $('wcap').textContent = 'i hope this one comes true 🤍 and if it involves me, even better HAHAHA';
+          confetti();
+        }
+      });
+      c.appendChild(k);
+    }
+  }
+
+  // Reasons
+  var A = [
+    'you make ordinary days feel softer',
+    'you stay kind even when you’re tired',
+    'you laugh at my questionable jokes',
+    'you care about the small things',
+    'you try so hard, even when nobody notices',
+    'you make me want to be better',
+    'you let me be completely myself',
+    'you’re stubborn in the cutest way',
+    'you listen like it actually matters',
+    'you get so excited about the things you love',
+    'you’re brave even when you’re scared',
+    'you’re patient with me when i’m being dramatic',
+    'you turn silly moments into memories',
+    'you’re soft with the people you love',
+    'you remember the little things',
+    'you stay up talking with me when you should be sleeping',
+    'you stay you even when the world gets loud',
+    'you make me feel chosen',
+    'you smile like you’re hiding a secret',
+    'you’re stronger than you give yourself credit for'
+  ];
+  var B = [
+    'and it’s my favorite thing about today',
+    'and i notice it every single time',
+    'and honestly, i never get tired of it',
+    'and it makes my whole day better',
+    'and i fall for you a little more',
+    'and i’m so glad i’m the one who gets to see it',
+    'and it makes me smile like an idiot',
+    'and nobody else could do it the same way',
+    'and i wouldn’t trade it for anything',
+    'and it feels like a secret only i get to know',
+    'and my heart does that stupid little flip',
+    'and somehow it makes everything feel okay',
+    'and i think about it way more than i admit',
+    'and it makes me want to hold your hand right now',
+    'and i tell myself i’m the luckiest guy ever'
+  ];
+  var PS = [
+    'because the first time we really talked in person, i put glitter on your face and you let me. ✨',
+    'because you can finish a whole plate of churros and still look at the menu again. 🥖',
+    'because you slice your grapes in half, and it’s the cutest thing anyone has ever done to a grape.',
+    'because you hate sliced apples and i respect a girl with opinions. 🍎',
+    'because you leave leftovers for your pets, and that’s the softest thing ever. 🐾',
+    'because 67 is life, and you’re my favorite part of it.',
+    'because you love Zeraora and Luxray, and i’m just happy to be in the same electric room. ⚡',
+    'because cold milk is your favorite, and i’d bring you a whole glass at 2am if i could. 🥛',
+    'because you’re so specific about oatmeal banana and milk flavored ice cream, and i love how sure you are about what you love. 🍦',
+    'because you’re a little spoiled, and i’m happy to spoil you back. 🎁',
+    'because you’re a scaredy cat, so stay close and i’ll hold your hand.',
+    'because bedtime stories put you to sleep, and i’d tell you every single one. 📖',
+    'because you’re niche in the best way, and i’d rather know the weird version of you than anyone else’s normal.',
+    'because you’re my 5201314.',
+    'because it’s you. it was always going to be you.'
+  ];
+  var R = [];
+  for (var i = 0; i < A.length; i++) {
+    R.push('because ' + A[i] + ' ' + B[i % B.length]);
+  }
+  R = R.concat(PS);
+  var ri = -1;
+  function nextR() {
+    ri++;
+    if (ri >= R.length) {
+      $('rs').innerHTML = '<div><small>and then some</small><br>…and a million more 🤍</div>';
+      $('nx').textContent = 'Start over';
+      ri = -1;
+      return;
+    }
+    $('rs').innerHTML = '<div><small>reason ' + (ri + 1) + ' of ' + R.length + '</small><br>' + R[ri] + '</div>';
+    $('nx').textContent = 'Next reason 💗';
+  }
+  $('nx').addEventListener('click', nextR);
+  nextR();
+
+  // Apothecary prescriptions
+  var P = [
+    '3 hugs daily, forehead kisses as needed',
+    'one (1) long call, nobody hangs up first',
+    'a snack you really like, eaten slowly',
+    'two hours of doing nothing together (virtual counts)',
+    'rest, water, and one dramatic boyfriend on standby',
+    'a long nap, then a long text, in that order',
+    'permission to be soft today. doctor’s orders.',
+    'one (1) reminder that you’re already enough'
+  ];
+  var pi = 0;
+  function rxNew(n) {
+    pi = n ? (pi + 1) % P.length : 0;
+    $('rxp').textContent = P[pi];
+  }
+  $('rxb').addEventListener('click', function () { rxNew(1); });
+
+  // Battle
+  var TM = [
+    { n: 'ZERAORA', m: ['PLASMA FISTS', 'THUNDER PUNCH', 'VOLT SWITCH', 'CLOSE COMBAT'] },
+    { n: 'LUXRAY', m: ['WILD CHARGE', 'SPARK', 'THUNDER FANG', 'CRUNCH'] },
+    { n: 'CHARMANDER', m: ['EMBER', 'SCRATCH', 'GROWL', 'DRAGON BREATH'] }
+  ];
+  var ti = 0, hc = 100, hm = 100, over = false;
+  var TL = ['It’s super effective! 💥', 'He’s blushing so hard!', 'A critical hit, right in the heart! 💘', 'He tried to act cool. It failed.'];
+  var CT = [
+    'Boyfriend used GLITTER BOMB! ✨ Your Pokémon is covered in glitter, but it loved it.',
+    'Boyfriend used FOREHEAD KISS! Your HP was fully restored. 💗',
+    'Boyfriend used CHURRO OFFERING! Your HP was restored. 🥖'
+  ];
+  function bar(el, v) {
+    el.style.width = Math.max(v, 0) + '%';
+    el.className = v < 20 ? 'l' : v < 50 ? 'm' : '';
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function btUI() {
+    $('mn').textContent = TM[ti].n;
+    bar($('hpc'), hc);
+    bar($('hpm'), hm);
+    var mv = $('mv');
+    mv.innerHTML = '';
+    TM[ti].m.forEach(function (m, i) {
+      var b = document.createElement('button');
+      b.textContent = m;
+      b.setAttribute('data-k', i);
+      mv.appendChild(b);
+    });
+  }
+  function btInit() {
+    hc = hm = 100;
+    over = false;
+    btUI();
+    $('bx').textContent = 'A wild BOYFRIEND appeared!\nGo, ' + TM[ti].n + '! ⚡';
+  }
+  function btAct(k) {
+    var bx = $('bx');
+    if (over) {
+      hc = hm = 100;
+      over = false;
+      btUI();
+      bx.textContent = 'Rematch! Go, ' + TM[ti].n + '! ⚡';
+      return;
+    }
+    if (k === 's') {
+      ti = (ti + 1) % TM.length;
+      btUI();
+      bx.textContent = 'Come back! Go, ' + TM[ti].n + '! ⚡';
+      return;
+    }
+    if (k === 'r') {
+      bx.textContent = 'Can’t escape! He is way too in love with you. 💘';
+      return;
+    }
+    if (k === 'b') {
+      if (hc > 30) {
+        bx.textContent = 'You threw a Poké Ball! …wobble… it broke free! (weaken him first)';
+      } else {
+        bx.textContent = 'You threw a Poké Ball! …wobble… wobble… wobble… Gotcha! BOYFRIEND was caught! (he never tried to escape) 🔴';
+        over = true;
+        confetti();
+      }
+      return;
+    }
+    hc -= 14 + Math.floor(Math.random() * 16);
+    if (hc <= 0) {
+      hc = 0;
+      bar($('hpc'), 0);
+      bx.textContent = TM[ti].n + ' used ' + TM[ti].m[+k] + '!\nBOYFRIEND fainted… from love! 💗 You win!\n(tap anything for a rematch)';
+      over = true;
+      confetti();
+      return;
+    }
+    bar($('hpc'), hc);
+    var c = pick(CT);
+    if (c.indexOf('GLITTER') > -1) hm = Math.max(hm - 10, 40);
+    else hm = 100;
+    bar($('hpm'), hm);
+    bx.textContent = TM[ti].n + ' used ' + TM[ti].m[+k] + '! ' + pick(TL) + '\n' + c;
+  }
+  $('bt').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]');
+    if (b) btAct(b.getAttribute('data-k'));
+  });
+
+  // FILE 000 locks
+  var L = [
+    { t: 'LOCK 1 / 4\n01101100 01101111 01110110 01100101\n(binary to letters)', a: 'love', h: 'hint: it’s what this whole page is about' },
+    { t: 'LOCK 2 / 4\noveguqnl\n(shift every letter by 13)', a: 'birthday', h: 'hint: it’s what today is' },
+    { t: 'LOCK 3 / 4\n..-. --- .-. . ...- . .-.\n(morse code)', a: 'forever', h: 'hint: how long i plan on loving you' },
+    { t: 'LOCK 4 / 4\n? ? ? ? ? ? ?\n(numbers can sound like words in mandarin. which number says: i love you, for a lifetime?)', a: '5201314', h: 'hint: it starts with 520' }
+  ];
+  var ls = 0, fails = 0;
+  var FIN = '> ACCESS GRANTED ✔\n\nFILE 000: you\nstatus: loved\nclearance: permanent\n\n> message: i hid this behind four locks because you’re worth the effort. you always have been.\n\n> CLAIM: one (1) free hug, redeemable in person, never expires.\n> screenshot this and send it to me. 🤍';
+  function argShow() { $('tm').textContent = '> FILE 000 — LOCKED\n> ' + L[ls].t; }
+  function argInit() {
+    ls = 0; fails = 0;
+    $('ai').value = '';
+    $('ac').textContent = '';
+    $('ai').style.display = $('ab').style.display = '';
+    argShow();
+  }
+  function argTry() {
+    var v = $('ai').value.trim().toLowerCase();
+    if (v === L[ls].a) {
+      ls++; fails = 0; $('ai').value = '';
+      if (ls >= L.length) {
+        $('tm').textContent = FIN;
+        $('ai').style.display = $('ab').style.display = 'none';
+        $('ac').textContent = '';
+        confetti();
+        secret('file', 'FILE 000 fully unlocked 🔐');
+      } else {
+        $('ac').textContent = 'ACCESS GRANTED ✔ next lock…';
+        argShow();
+      }
+    } else {
+      fails++;
+      $('ac').textContent = 'ACCESS DENIED ✖' + (fails > 1 ? '  ' + L[ls].h : '');
+    }
+  }
+  $('ab').addEventListener('click', argTry);
+  $('ai').addEventListener('keydown', function (e) { if (e.key === 'Enter') argTry(); });
+
+  // Timeline expand
+  document.querySelectorAll('.tl-item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      item.classList.toggle('open');
+    });
+  });
+
+  // Secrets
+  var found = {};
+  try {
+    found = JSON.parse(localStorage.getItem('bd-secrets') || '{}');
+  } catch (e) {}
+  function toast(t) {
+    var el = $('toast');
+    el.textContent = t;
+    el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('on'); }, 2800);
+  }
+  function secret(id, msg) {
+    if (found[id]) return;
+    found[id] = 1;
+    try { localStorage.setItem('bd-secrets', JSON.stringify(found)); } catch (e) {}
+    var n = Object.keys(found).length;
+    toast(msg + ' (' + n + '/5)');
+    confetti();
+    updateProgress();
+    if (n === 5) {
+      setTimeout(function () {
+        toast('all 5 secrets found!! you’re my favorite 🥹');
+      }, 3000);
+    }
+  }
+  function updateProgress() {
+    var n = Object.keys(found).length;
+    var el = $('progress');
+    if (n > 0) {
+      el.textContent = 'secrets found: ' + n + '/5';
+      el.style.display = 'block';
+    } else {
+      el.style.display = 'none';
+    }
+  }
+  updateProgress();
+
+  var c1 = 0, c2 = 0, c3 = 0;
+  document.querySelector('.hb').addEventListener('click', function () {
+    c1++;
+    if (c1 === 7) secret('h', '6… 7… 🥹 secret found!');
+  });
+  document.querySelector('#hub h1').addEventListener('click', function () {
+    c2++;
+    if (c2 === 3) secret('t', 'ZERAORA used PLASMA FISTS on the title! ⚡');
+  });
+  document.querySelector('.cake').addEventListener('click', function () {
+    c3++;
+    if (c3 === 5) secret('c', 'Natsuki baked this. (it’s not like she made it for you!) 🧁');
+  });
+  var psEl = document.querySelector('.ps');
+  if (psEl) {
+    psEl.addEventListener('click', function () {
+      var t = 'P.P.S. i owe you churros. a lot of churros. 🥖';
+      psEl.setAttribute('data-t', t);
+      if (psEl.firstChild) psEl.firstChild.textContent = t;
+      if (psEl.lastChild) psEl.lastChild.textContent = '';
+      secret('p', 'secret found: the churro debt 🥖');
+    });
+  }
+
+  // Extra secret: click the progress or a specific future item
+  document.querySelectorAll('.look li')[6].addEventListener('click', function () {
+    secret('churro', 'churro debt acknowledged 🥖');
+  });
+})();
+</script>
+</body>
+</html>
